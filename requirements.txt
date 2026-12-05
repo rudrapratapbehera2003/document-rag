@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+pymupdf
+sentence-transformers
+chromadb
+ollama
+sqlalchemy
+python-multipart
+pydantic-settings
+pytest

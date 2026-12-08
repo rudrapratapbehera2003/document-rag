@@ -13,7 +13,9 @@ async def upload_document(file: UploadFile = File(...)):
     settings = get_settings()
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
     safe_name = Path(file.filename).name
-    stored_path = settings.upload_dir / f"{uuid4().hex}_{safe_name}"
+    # A unique directory avoids collisions while preserving the original PDF filename in metadata.
+    stored_path = settings.upload_dir / uuid4().hex / safe_name
+    stored_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         content = await file.read()
         if not content:

@@ -10,10 +10,12 @@ class OllamaClient:
 
     def generate(self, prompt: str) -> str:
         try:
-            response = self.client.chat(model=self.model_name,
+            response = self.client.chat(
+                model=self.model_name,
                 messages=[{"role": "user", "content": prompt}],
-                options={"temperature": 0.2})
-            return response["message"]["content"].strip()
+                options={"temperature": 0.2},
+            )
+            return response.message.content.strip()
         except Exception as exc:
             raise RuntimeError(
                 f"Ollama is unavailable or model '{self.model_name}' is not installed."

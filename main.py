@@ -1,16 +1,23 @@
-# This is a sample Python script.
+from fastapi import FastAPI
+from app.api.chat import router as chat_router
+from app.api.documents import router as documents_router
+from app.api.upload import router as upload_router
+from app.core.config import get_settings
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+settings = get_settings()
+settings.upload_dir.mkdir(parents=True, exist_ok=True)
+settings.chroma_db_path.mkdir(parents=True, exist_ok=True)
 
+app = FastAPI(title=settings.project_name, version=settings.project_version,
+    description="A local-first PDF question-answering application powered by RAG.")
+app.include_router(upload_router)
+app.include_router(documents_router)
+app.include_router(chat_router)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+@app.get("/", tags=["health"])
+def root():
+    return {"name": settings.project_name, "version": settings.project_version, "status": "running"}
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+@app.get("/health", tags=["health"])
+def health():
+    return {"status": "healthy"}

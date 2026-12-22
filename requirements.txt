@@ -1,6 +1,7 @@
 fastapi
-uvicorn
+uvicorn[standard]
 streamlit
+requests
 pymupdf
 sentence-transformers
 chromadb
